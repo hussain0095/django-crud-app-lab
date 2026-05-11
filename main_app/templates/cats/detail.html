@@ -1,0 +1,51 @@
+<h1>{{ cat.name }}</h1>
+
+<h2>{{ cat.breed }}</h2>
+
+<p>{{ cat.description }}</p>
+
+<p>Age: {{ cat.age }}</p>
+
+<a href="/cats/{{ cat.id }}/update/">
+  Edit
+</a>
+
+<br><br>
+
+<a href="/cats/{{ cat.id }}/delete/">
+  Delete
+</a>
+
+<hr>
+
+<h2>Add Feeding</h2>
+
+<form action="/cats/{{ cat.id }}/add_feeding/" method="POST">
+  {% csrf_token %}
+  {{ feeding_form.as_p }}
+
+  <button type="submit">
+    Add Feeding
+  </button>
+</form>
+
+<hr>
+
+<h2>Feedings</h2>
+
+{% for feeding in cat.feeding_set.all %}
+
+<p>{{ feeding.date }}</p>
+<p>{{ feeding.get_meal_display }}</p>
+
+<a href="/feedings/{{ feeding.id }}/delete/">
+  Delete Feeding
+</a>
+
+<hr>
+
+{% empty %}
+
+<p>No feedings yet.</p>
+
+{% endfor %}

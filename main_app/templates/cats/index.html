@@ -1,0 +1,22 @@
+<form action="/accounts/logout/" method="POST">
+  {% csrf_token %}
+  <button type="submit">Log Out</button>
+</form>
+
+<h1>Cat List 🐱</h1>
+
+{% for cat in cats %}
+
+<h2>
+  <a href="/cats/{{ cat.id }}">
+    {{ cat.name }}
+  </a>
+</h2>
+
+<p>{{ cat.breed }}</p>
+<p>{{ cat.description }}</p>
+<p>{{ cat.age }}</p>
+
+<hr>
+
+{% endfor %}
